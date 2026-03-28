@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 写作助手</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>🎓 AI 写作助手</h1>
+            <div class="subtitle">老师批改版</div>
+        </div>
+
+        <!-- 状态区 -->
+        <div class="status-section">
+            <div id="serverStatus" class="status-item">
+                <span class="status-icon">🔴</span>
+                <span class="status-text">检查服务器...</span>
+            </div>
+            <div id="docStatus" class="status-item">
+                <span class="status-icon">📄</span>
+                <span class="status-text">未检测到文档</span>
+            </div>
+        </div>
+
+        <!-- 文档信息 -->
+        <div id="docInfo" class="doc-info" style="display: none;">
+            <div class="info-row">
+                <span class="label">文档标题：</span>
+                <span id="docTitle" class="value">-</span>
+            </div>
+            <div class="info-row">
+                <span class="label">字数：</span>
+                <span id="wordCount" class="value">-</span>
+            </div>
+        </div>
+
+        <!-- 学生信息（可选） -->
+        <div id="studentInfo" class="student-info" style="display: none;">
+            <input type="text" id="studentName" placeholder="学生姓名（可选）">
+            <input type="text" id="studentClass" placeholder="班级（可选）">
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="actions">
+            <button id="analyzeBtn" class="btn btn-primary" disabled>
+                🤖 AI 分析
+            </button>
+        </div>
+
+        <!-- AI 质疑列表 -->
+        <div id="questionsSection" class="questions-section" style="display: none;">
+            <div class="section-header">
+                <h3>💬 AI 质疑 (<span id="questionCount">0</span>)</h3>
+            </div>
+            <div id="questionsList" class="questions-list">
+                <!-- 质疑卡片将动态插入这里 -->
+            </div>
+            <div class="submit-actions">
+                <button id="submitBtn" class="btn btn-success">
+                    📤 提交到飞书文档
+                </button>
+            </div>
+        </div>
+
+        <!-- 空状态 -->
+        <div id="emptyState" class="empty-state">
+            <div class="empty-icon">💭</div>
+            <div class="empty-text">
+                <p>请在飞书文档页面使用此插件</p>
+                <p class="empty-hint">打开学生的飞书文档，然后点击「AI 分析」</p>
+            </div>
+        </div>
+
+        <!-- 加载状态 -->
+        <div id="loadingState" class="loading-state" style="display: none;">
+            <div class="spinner"></div>
+            <div class="loading-text">AI 正在分析中...</div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            <a href="#" id="settingsLink">⚙️ 设置</a>
+            <a href="#" id="helpLink">📖 帮助</a>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

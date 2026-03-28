@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飞书文章评论助手</title>
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 - 精简 -->
+        <div class="header">
+            <div id="docTitle" class="doc-title">-</div>
+            <div id="docAuthor" class="doc-author" style="display: none;">作者：<span id="authorName">-</span></div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="actions">
+            <button id="analyzeBtn" class="btn btn-primary" disabled>
+                开始分析
+            </button>
+        </div>
+
+        <!-- 反馈列表 -->
+        <div id="questionsSection" class="questions-section" style="display: none;">
+            <div class="section-header">
+                <h3>反馈建议 (<span id="questionCount">0</span>)</h3>
+                <button class="btn-clear" id="clearAllBtn">清空全部</button>
+            </div>
+            <div id="questionsList" class="questions-list">
+                <!-- 反馈卡片将动态插入这里 -->
+            </div>
+        </div>
+
+        <!-- 空状态 -->
+        <div id="emptyState" class="empty-state">
+            <div class="empty-text">
+                <p>请在飞书文档页面使用此工具</p>
+            </div>
+        </div>
+
+        <!-- 加载状态 -->
+        <div id="loadingState" class="loading-state" style="display: none;">
+            <div class="spinner"></div>
+            <div class="loading-text">正在分析中...</div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            <a href="#" id="settingsLink">设置</a>
+        </div>
+    </div>
+
+    <!-- 编辑模态框 -->
+    <div id="editModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑修改建议</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <textarea id="editTextarea" rows="8"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCancel">取消</button>
+                <button class="btn btn-primary" id="modalSave">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="sidepanel.js"></script>
+</body>
+</html>

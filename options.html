@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飞书文章评论助手 - 设置</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #fafafa;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e5e5e5;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: #666666;
+            margin-bottom: 32px;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #1a1a1a;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #999999;
+            margin-top: 6px;
+        }
+
+        .btn-primary {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #000000;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #1a1a1a;
+            border: 1px solid #e5e5e5;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #1a1a1a;
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled,
+        .btn-secondary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .status {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-top: 20px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .status.success {
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .status.error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* CLI 状态样式 */
+        .cli-status {
+            background: #fafafa;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .cli-status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .cli-status-item:last-child {
+            border-bottom: none;
+        }
+
+        .cli-label {
+            font-size: 13px;
+            color: #666666;
+            font-weight: 500;
+        }
+
+        .cli-value {
+            font-size: 13px;
+            color: #1a1a1a;
+        }
+
+        .cli-value.success {
+            color: #059669;
+            font-weight: 500;
+        }
+
+        .cli-value.error {
+            color: #dc2626;
+            font-weight: 500;
+        }
+
+        .cli-guide {
+            background: #fff7ed;
+            border: 1px solid #fb923c;
+            border-radius: 6px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .guide-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ea580c;
+            margin-bottom: 12px;
+        }
+
+        .guide-content p {
+            font-size: 13px;
+            color: #666666;
+            margin-bottom: 12px;
+        }
+
+        .guide-content ol {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .guide-content li {
+            font-size: 13px;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .guide-content pre {
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            margin: 8px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>设置</h1>
+        <p class="subtitle">配置分析服务和插件行为</p>
+
+        <!-- lark-cli 状态检查 -->
+        <div class="section">
+            <div class="section-title">飞书 CLI 状态</div>
+
+            <div id="cliStatus" class="cli-status">
+                <div class="cli-status-item">
+                    <span class="cli-label">安装状态：</span>
+                    <span id="cliInstalled" class="cli-value">检查中...</span>
+                </div>
+                <div class="cli-status-item">
+                    <span class="cli-label">登录状态：</span>
+                    <span id="cliLoggedIn" class="cli-value">检查中...</span>
+                </div>
+                <div class="cli-status-item">
+                    <span class="cli-label">版本信息：</span>
+                    <span id="cliVersion" class="cli-value">-</span>
+                </div>
+            </div>
+
+            <div id="cliGuide" class="cli-guide" style="display: none;">
+                <div class="guide-title">⚠️ 需要配置 lark-cli</div>
+                <div class="guide-content">
+                    <p>此插件需要 lark-cli 来访问飞书文档。请按以下步骤配置：</p>
+                    <ol>
+                        <li id="guideInstall" style="display: none;">
+                            <strong>安装 lark-cli：</strong>
+                            <pre>npm install -g @larksuiteoapi/cli</pre>
+                        </li>
+                        <li id="guideLogin" style="display: none;">
+                            <strong>登录飞书账号：</strong>
+                            <div style="display: flex; gap: 12px; margin-top: 8px;">
+                                <button class="btn-primary" id="loginBtn">一键登录</button>
+                                <button class="btn-secondary" id="recheckBtn">重新检查</button>
+                            </div>
+                            <p class="hint" style="margin-top: 8px;">点击"一键登录"会打开浏览器，完成 OAuth 授权即可</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">分析服务配置</div>
+
+            <div class="form-group">
+                <label for="apiBaseUrl">API Base URL</label>
+                <input type="text" id="apiBaseUrl" placeholder="https://api.openai.com/v1">
+                <div class="hint">支持 OpenAI、DeepSeek 等兼容接口</div>
+            </div>
+
+            <div class="form-group">
+                <label for="apiKey">API Key</label>
+                <input type="password" id="apiKey" placeholder="sk-...">
+                <div class="hint">你的 API 密钥，将安全存储在本地</div>
+            </div>
+
+            <div class="form-group">
+                <label for="model">模型名称</label>
+                <input type="text" id="model" placeholder="gpt-4o-mini">
+                <div class="hint">例如：gpt-4o-mini, deepseek-chat</div>
+            </div>
+
+            <div class="form-group">
+                <label for="systemPrompt">系统提示词</label>
+                <textarea id="systemPrompt" rows="6" placeholder="你是一位专业的写作导师..."></textarea>
+                <div class="hint">定义分析的角色和行为方式</div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 12px;">
+            <button class="btn-primary" id="saveBtn">保存设置</button>
+            <button class="btn-secondary" id="testBtn">测试连接</button>
+        </div>
+
+        <div class="status" id="status"></div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

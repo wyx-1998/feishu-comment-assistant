@@ -1,0 +1,508 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1a1a1a;
+}
+
+/* 容器 */
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #ffffff;
+}
+
+/* 头部 - 精简 */
+.header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #e5e5e5;
+    background: #fafafa;
+}
+
+.header h1 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 4px 0;
+}
+
+.doc-title {
+    font-size: 12px;
+    color: #666666;
+}
+
+.doc-author {
+    font-size: 11px;
+    color: #059669;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+.doc-author span {
+    color: #047857;
+}
+
+/* 操作按钮 */
+.actions {
+    padding: 12px 20px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.btn {
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #000000;
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn-success {
+    background: #10b981;
+    color: #ffffff;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #059669;
+}
+
+/* 反馈列表 - 增大显示区域 */
+.questions-section {
+    flex: 1;
+    overflow-y: auto;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+.section-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #e5e5e5;
+    background: #fafafa;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-header h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.btn-clear {
+    padding: 4px 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    font-size: 11px;
+    background: #ffffff;
+    color: #dc2626;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.btn-clear:hover {
+    background: #fef2f2;
+    border-color: #dc2626;
+    color: #991b1b;
+}
+
+.btn-clear:active {
+    transform: scale(0.95);
+}
+
+.questions-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+}
+
+/* 反馈卡片 */
+.question-card {
+    background: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+}
+
+.question-card:hover {
+    border-color: #d1d5db;
+}
+
+.question-card:last-child {
+    margin-bottom: 0;
+}
+
+/* 整体评价的特殊样式 */
+.question-card-overall {
+    background: #f0f9ff;
+    border-color: #3b82f6;
+    border-left-width: 4px;
+}
+
+.question-card-overall:hover {
+    border-color: #2563eb;
+}
+
+.question-card-overall .question-badge {
+    background: #3b82f6;
+}
+
+/* 论据不当类型的特殊样式 */
+.question-card-warning {
+    background: #fff7ed;
+    border-color: #fb923c;
+    border-left-width: 4px;
+}
+
+.question-card-warning:hover {
+    border-color: #f97316;
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.question-badge {
+    background: #1a1a1a;
+    color: #ffffff;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.question-meta {
+    font-size: 11px;
+    color: #999999;
+}
+
+.question-content {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #333333;
+    margin-bottom: 10px;
+}
+
+/* 原文显示 */
+.question-original {
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #ffffff;
+    border-left: 3px solid #e5e5e5;
+    border-radius: 4px;
+}
+
+.original-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #666666;
+    margin-bottom: 4px;
+}
+
+.original-text {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #1a1a1a;
+}
+
+/* 修改建议显示 */
+.question-revised {
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #f0fdf4;
+    border-left: 3px solid #10b981;
+    border-radius: 4px;
+}
+
+.revised-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.revised-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #059669;
+}
+
+.revised-text {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #1a1a1a;
+}
+
+.btn-tiny {
+    padding: 2px 8px;
+    border: 1px solid #10b981;
+    border-radius: 3px;
+    font-size: 10px;
+    background: #ffffff;
+    color: #059669;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-tiny:hover {
+    background: #10b981;
+    color: #ffffff;
+}
+
+.question-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    font-size: 12px;
+    background: #ffffff;
+    color: #666666;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-small:hover:not(:disabled) {
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+}
+
+.btn-small:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-insert {
+    background: #10b981;
+    color: #ffffff;
+    border-color: #10b981;
+    flex: 1;
+}
+
+.btn-insert:hover:not(:disabled) {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+}
+
+/* 提交按钮 */
+.submit-actions {
+    padding: 12px 20px;
+    border-top: 1px solid #e5e5e5;
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.submit-actions .btn {
+    flex: 1;
+}
+
+/* 空状态 */
+.empty-state {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.empty-text {
+    text-align: center;
+    color: #999999;
+}
+
+.empty-text p {
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+/* 加载状态 */
+.loading-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #e5e5e5;
+    border-top-color: #1a1a1a;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-size: 13px;
+    color: #666666;
+}
+
+/* 底部 */
+.footer {
+    padding: 12px 20px;
+    border-top: 1px solid #e5e5e5;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.footer a {
+    font-size: 12px;
+    color: #666666;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+.footer a:hover {
+    color: #1a1a1a;
+}
+
+/* 模态框 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #ffffff;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.modal-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #999999;
+    cursor: pointer;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.modal-close:hover {
+    background: #f5f5f5;
+    color: #1a1a1a;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-body textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 120px;
+}
+
+.modal-body textarea:focus {
+    outline: none;
+    border-color: #1a1a1a;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.modal-footer .btn {
+    flex: 1;
+}
+
+.btn-secondary {
+    background: #ffffff;
+    color: #666666;
+    border: 1px solid #e5e5e5;
+}
+
+.btn-secondary:hover {
+    background: #f5f5f5;
+    border-color: #d1d5db;
+    color: #1a1a1a;
+}

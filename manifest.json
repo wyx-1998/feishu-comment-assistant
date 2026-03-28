@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "飞书文章评论助手",
+  "version": "1.0.0",
+  "description": "帮助老师快速批改学生在飞书文档中提交的作业",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://*.feishu.cn/*",
+    "https://*.larksuite.com/*",
+    "http://localhost:8000/*"
+  ],
+  "action": {
+    "default_title": "飞书文章评论助手"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.feishu.cn/*",
+        "https://*.larksuite.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
